@@ -1,16 +1,21 @@
 [package]
 name = "giallo-cli"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.91"
 license = "EUPL-1.2"
-description = "Native syntax highlighting CLI using Giallo and TextMate grammars/themes."
+description = "Native syntax highlighting CLI and shared library using Giallo and TextMate grammars/themes."
 publish = false
+
+[lib]
+name = "giallo"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
-giallo = { version = "0.6.0", features = ["dump"] }
+giallo_lib = { package = "giallo", version = "0.6.0", features = ["dump"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
