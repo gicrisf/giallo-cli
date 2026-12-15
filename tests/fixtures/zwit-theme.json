@@ -1,0 +1,30 @@
+{
+  "name": "Zwit",
+  "type": "light",
+  "colors": {
+    "foreground": "#000000",
+    "background": "#f3f3f3"
+  },
+  "tokenColors": [
+    {
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": { "foreground": "#4d4d4d" }
+    },
+    {
+      "scope": ["string", "constant.numeric", "constant.character", "constant.character.escape", "constant.language.boolean"],
+      "settings": { "foreground": "#1649d8" }
+    },
+    {
+      "scope": ["keyword", "keyword.control", "keyword.other", "punctuation.definition.string.begin", "punctuation.definition.string.end", "variable.other.constant.singlequote", "variable.other.constant.backquote", "variable.other.constant.sharpsign", "entity.name.variable.commonlisp"],
+      "settings": { "foreground": "#e4202b" }
+    },
+    {
+      "scope": ["entity.name.function", "support.function", "storage.type.function", "keyword.operator"],
+      "settings": { "foreground": "#000000", "fontStyle": "bold" }
+    },
+    {
+      "scope": ["variable", "entity.name.variable", "support.type", "storage.type", "punctuation", "source", "constant.language"],
+      "settings": { "foreground": "#000000" }
+    }
+  ]
+}

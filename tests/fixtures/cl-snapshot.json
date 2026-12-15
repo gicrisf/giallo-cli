@@ -1,0 +1,167 @@
+{
+    "language": "common-lisp",
+    "theme": "zwit",
+    "lines": [
+        [
+            {
+                "text": "(",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "defun",
+                "color": "#000000",
+                "bold": true,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": " ",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "demo",
+                "color": "#000000",
+                "bold": true,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": " ",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "(x)",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            }
+        ],
+        [
+            {
+                "text": "  ",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "\"",
+                "color": "#e4202b",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "hi",
+                "color": "#1649d8",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "\"",
+                "color": "#e4202b",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": " ",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": ";",
+                "color": "#4d4d4d",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": " ",
+                "color": "#4d4d4d",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "c",
+                "color": "#4d4d4d",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            }
+        ],
+        [
+            {
+                "text": "  ",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "(",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "+",
+                "color": "#000000",
+                "bold": true,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": " ",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "x",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": " ",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "1",
+                "color": "#1649d8",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            },
+            {
+                "text": "))",
+                "color": "#000000",
+                "bold": false,
+                "italic": false,
+                "underline": false
+            }
+        ],
+        []
+    ]
+}
