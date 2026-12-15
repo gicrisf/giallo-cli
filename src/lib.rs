@@ -3,7 +3,6 @@ use std::fs;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::Path;
 use std::ptr;
-use std::sync::Mutex;
 
 use anyhow::{Context, Result, anyhow, bail};
 use giallo_lib::{FontStyle, HighlightOptions, Registry, Style, ThemeVariant};
@@ -209,8 +208,8 @@ fn whitespace_runs(text: &str) -> Vec<&str> {
 
 fn load_theme_from_path(registry: &mut Registry, path: &Path) -> Result<String> {
     let bytes = fs::read(path).with_context(|| format!("read theme file `{}`", path.display()))?;
-    let header: ThemeHeader =
-        serde_json::from_slice(&bytes).with_context(|| format!("parse theme file `{}`", path.display()))?;
+    let header: ThemeHeader = serde_json::from_slice(&bytes)
+        .with_context(|| format!("parse theme file `{}`", path.display()))?;
     registry
         .add_theme_from_path(path)
         .with_context(|| format!("load theme file `{}`", path.display()))?;
@@ -355,7 +354,7 @@ pub const GIALLO_ABI_VERSION: u32 = 1;
 
 #[repr(C)]
 pub struct GialloHandle {
-    inner: Mutex<Highlighter>,
+    inner: Highlighter,
 }
 
 unsafe fn set_error(err_out: *mut *mut c_char, message: impl Into<String>) {
@@ -397,15 +396,13 @@ pub extern "C" fn giallo_new(
         }
     }
     let result = catch_unwind(AssertUnwindSafe(|| -> Result<*mut GialloHandle> {
-        let theme_name = unsafe { cstr_to_str(theme_name, "theme_name")? }
-            .filter(|name| !name.is_empty());
+        let theme_name =
+            unsafe { cstr_to_str(theme_name, "theme_name")? }.filter(|name| !name.is_empty());
         let theme_path = unsafe { cstr_to_str(theme_path, "theme_path")? }
             .filter(|path| !path.is_empty())
             .map(Path::new);
         let highlighter = Highlighter::new(theme_name, theme_path)?;
-        Ok(Box::into_raw(Box::new(GialloHandle {
-            inner: Mutex::new(highlighter),
-        })))
+        Ok(Box::into_raw(Box::new(GialloHandle { inner: highlighter })))
     }));
     match result {
         Ok(Ok(handle)) => handle,
@@ -461,12 +458,9 @@ pub extern "C" fn giallo_tokens_json(
             let bytes = unsafe { std::slice::from_raw_parts(source, source_len) };
             std::str::from_utf8(bytes).context("source is not valid UTF-8")?
         };
-        let lexer = unsafe { cstr_to_str(lexer, "lexer")? }
-            .ok_or_else(|| anyhow!("lexer is null"))?;
-        let highlighter = unsafe { &*handle }
-            .inner
-            .lock()
-            .map_err(|_| anyhow!("giallo handle lock poisoned"))?;
+        let lexer =
+            unsafe { cstr_to_str(lexer, "lexer")? }.ok_or_else(|| anyhow!("lexer is null"))?;
+        let highlighter = unsafe { &(*handle).inner };
         let json = highlighter.tokens_json(source, lexer, fallback_plain != 0)?;
         let text = CString::new(json).context("token JSON contains NUL byte")?;
         Ok(text.into_raw())
@@ -513,8 +507,14 @@ mod tests {
     #[test]
     fn infers_language_from_common_filenames() {
         assert_eq!(infer_language(Path::new("src/main.rs")).unwrap(), "rust");
-        assert_eq!(infer_language(Path::new("init.lisp")).unwrap(), "common-lisp");
-        assert_eq!(infer_language(Path::new("Dockerfile")).unwrap(), "dockerfile");
+        assert_eq!(
+            infer_language(Path::new("init.lisp")).unwrap(),
+            "common-lisp"
+        );
+        assert_eq!(
+            infer_language(Path::new("Dockerfile")).unwrap(),
+            "dockerfile"
+        );
         assert_eq!(infer_language(Path::new("script.py")).unwrap(), "python");
         assert!(infer_language(Path::new("README")).is_err());
     }
@@ -537,7 +537,10 @@ mod tests {
         );
         assert!(!json.is_null(), "giallo_tokens_json failed");
         assert!(err.is_null());
-        let text = unsafe { CStr::from_ptr(json) }.to_str().unwrap().to_string();
+        let text = unsafe { CStr::from_ptr(json) }
+            .to_str()
+            .unwrap()
+            .to_string();
         giallo_string_free(json);
         let parsed: Output = serde_json::from_str(&text).unwrap();
         assert_eq!(parsed.language, "common-lisp");
